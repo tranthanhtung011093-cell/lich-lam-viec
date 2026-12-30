@@ -194,6 +194,47 @@
       z-index: 60;
       box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.25);
     }
+
+    /* Mobile landscape optimization: maximize schedule grid space */
+    @media (orientation: landscape) and (max-height: 560px) {
+      header .max-w-\[1600px\] {
+        padding-top: 4px !important;
+        padding-bottom: 4px !important;
+      }
+      main {
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+      }
+      main > section.grid {
+        gap: 6px !important;
+      }
+      main > section.grid > div {
+        padding: 4px 8px !important;
+      }
+      #kpiStaff, #kpiN18, #kpiN2, #kpiAvgWork {
+        font-size: 14px !important;
+      }
+      .schedule-wrap {
+        max-height: calc(100vh - 150px) !important;
+        min-height: 170px !important;
+      }
+      .shift-cell {
+        width: 26px !important;
+        min-width: 26px !important;
+        height: 26px !important;
+        font-size: 10px !important;
+      }
+      .sticky-col-left {
+        min-width: 125px !important;
+      }
+      .sticky-col-right-1, .sticky-col-right-2, .sticky-col-right-3 {
+        width: 34px !important;
+        min-width: 34px !important;
+      }
+      .sticky-col-right-1 { right: 68px !important; }
+      .sticky-col-right-2 { right: 34px !important; }
+      .sticky-col-right-3 { right: 0 !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2251,6 +2292,17 @@
       bindEvents();
       renderAll();
       hydrateFromPersistentStorage();
+
+      // Try locking screen orientation to landscape on supported mobile PWAs
+      try {
+        if (screen && screen.orientation && typeof screen.orientation.lock === 'function') {
+          const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+          if (isStandalone) {
+            screen.orientation.lock('landscape').catch(() => {});
+          }
+        }
+      } catch (e) {}
+
     })();
   </script>
 

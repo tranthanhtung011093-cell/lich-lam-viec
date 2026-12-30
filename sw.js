@@ -1,5 +1,5 @@
 /* Service Worker - Ứng Dụng Xếp Lịch Làm Việc (BP HK VMM Times City) */
-const CACHE_NAME = 'xep-lich-hk-v1.1.0';
+const CACHE_NAME = 'xep-lich-hk-v1.2.0';
 const APP_SHELL = [
   './',
   './index.html',
